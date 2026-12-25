@@ -28,6 +28,8 @@ Clicks, distance, time and more decide what happens next, and you set it up with
 
 ![A loot crate and the flow behind it](media/flow-and-game.gif)
 
+![A rune portal made of 415 blocks](media/rune-portal.gif)
+
 ![A steam engine made of block displays](media/steam-engine.gif)
 
 Click a point below to open it.

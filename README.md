@@ -684,3 +684,5 @@ The code in this repository is under the [MIT license](LICENSE).
 
 The plugins are free. Use them on any server, also on one that earns money. Please do not sell them and do not upload
 them anywhere else, link to this page instead. They come without any warranty.
+
+<sub>BlockFlow was made with the help of AI.</sub>

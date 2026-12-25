@@ -1,6 +1,10 @@
+![BlockFlow](media/banner.png)
+
 # BlockFlow
 
 Build and animate models made of block displays in your browser, and see every change live in Minecraft.
+
+![The same animation in the editor and in Minecraft](media/editor-and-game.gif)
 
 BlockFlow shows its models with packets only: there are no real entities in your world, and nothing is left behind
 when an animation ends. Players need no mod and no resource pack.
@@ -17,6 +21,14 @@ This repository holds the API for developers.
 | **BlockFlowPlayer** | Places finished animations in the world without any code, `/bfp` | BlockFlowAPI |
 
 **Requirements:** Paper for Minecraft **26.3** (no other version) and Java **25**.
+
+## Players can interact
+
+Clicks, distance, time and more decide what happens next, and you set it up without any code.
+
+![A loot crate and the flow behind it](media/flow-and-game.gif)
+
+![A steam engine made of block displays](media/steam-engine.gif)
 
 Click a point below to open it.
 
@@ -77,6 +89,8 @@ The export contains what you saved last. Backups and history stay on your server
 <details>
 <summary><b>Build: models out of blocks</b></summary>
 
+![Stacking a wall in the editor](media/stack.png)
+
 A model is a tree of parts: blocks, groups, shapes, and other models of the same project. Build a wagon once, for example, and use
 it five times in a train.
 
@@ -101,6 +115,8 @@ it five times in a train.
 <details>
 <summary><b>Animate: make it move</b></summary>
 
+![The loot crate in the Animate tab](media/animate.png)
+
 - **Keyframes** say where a part is, how it is turned, how big it is and whether it is visible at a certain time.
 - **Transitions** between them: even, slow start, slow end, both, a jump, or your own Bézier curve.
 - **Attached:** a part can let go of its group and be picked up again, like a crate a drone puts down.
@@ -114,6 +130,8 @@ it five times in a train.
 
 <details>
 <summary><b>Paths: drive along a track</b></summary>
+
+![A path in the shape of an 8](media/path.png)
 
 Draw a path on the ground or start with a line, a circle, an oval or a figure 8. Several parts can drive on the same path, one
 behind the other, like the wagons of a train.
@@ -180,6 +198,8 @@ console, so putting them into flows needs its own permission.
 
 <details>
 <summary><b>Backups and history</b></summary>
+
+![Backups and history of a project](media/backups.png)
 
 Every time you save, BlockFlow makes a backup. The clock button at the top shows all of them, and you can go back to any. Going back
 is a normal change, so you can undo it too.
@@ -608,6 +628,12 @@ A flow placed by code is not saved: place it again after a restart, with the sam
 The animation events belong to `Animation.play`. Stages have their own.
 
 </details>
+
+## Credits
+
+The world in some of the pictures is
+[Old Rundown Train Service Station](https://www.planetminecraft.com/project/old-rundown-train-service-station-5612892/)
+from Planet Minecraft.
 
 ## License
 

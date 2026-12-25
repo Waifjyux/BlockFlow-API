@@ -1,0 +1,614 @@
+# BlockFlow
+
+Build and animate models made of block displays in your browser, and see every change live in Minecraft.
+
+BlockFlow shows its models with packets only: there are no real entities in your world, and nothing is left behind
+when an animation ends. Players need no mod and no resource pack.
+
+> **In development.** There is no release yet. Downloads will appear under
+> [Releases](https://github.com/Waifjyux/BlockFlow-API/releases).
+
+This repository holds the API for developers.
+
+| Plugin | For | Needs |
+|---|---|---|
+| **BlockFlowAPI** | Loads and plays animations. Other plugins use it in their code | – |
+| **BlockFlowEditor** | The editor in the browser, `/bf` | BlockFlowAPI |
+| **BlockFlowPlayer** | Places finished animations in the world without any code, `/bfp` | BlockFlowAPI |
+
+**Requirements:** Paper for Minecraft **26.3** (no other version) and Java **25**.
+
+Click a point below to open it.
+
+## Getting started
+
+<details>
+<summary><b>Install and set up</b></summary>
+
+1. Put the plugins into the `plugins` folder and start the server.
+2. Run `/bf setup` in the game. Every step explains itself, and you can keep the default if you are not sure.
+3. Run `/bf edit` and click the link to open the editor.
+
+The setup asks:
+
+| Step | What it is about |
+|---|---|
+| Who can open the editor? | Only the computer the server runs on (default), or other players too |
+| Safe connection | Https: a free official certificate from Let's Encrypt, the plugin's own certificate (browsers warn once), or your own proxy |
+| Real block looks | Shows real Minecraft blocks in the editor. The server downloads them once from Mojang (about 30 MB), you accept the Minecraft EULA with it. Without them you see colored boxes |
+| Example projects | A stone angel, a loot crate, a drone, a rune portal and a steam engine |
+| Who may do what? | All permissions at a glance |
+
+You can run `/bf setup` again at any time to change something.
+
+</details>
+
+<details>
+<summary><b>Your first animation</b></summary>
+
+1. `/bf new my_first` creates a project and gives you a link to it.
+2. In the **Build** tab, add blocks with **+ Block** (or `B`). Move them with the colored arrows.
+3. Put parts that belong together into a group (`Ctrl+G`), for example everything that is part of a door.
+4. Go to the **Animate** tab and create an animation.
+5. Click on a time in the timeline, then move, turn or resize a part. BlockFlow remembers it there as a keyframe.
+6. Go to a later time and move the part again. Everything in between is calculated.
+7. Press `Space` to play it, and save with `Ctrl+S`.
+
+While you are "Live in Minecraft", the game shows what you do in the editor. If you are the first one in a project, that is
+turned on by itself. `/bf origin` brings the model to where you stand.
+
+</details>
+
+<details>
+<summary><b>Use your animations on another server</b></summary>
+
+The server you play on does not need the editor, only BlockFlowAPI (and BlockFlowPlayer if you use it).
+
+1. `/bf export <project>` packs the project into `plugins/BlockFlowAPI/export/<project>.zip`.
+2. Put the zip into `plugins/BlockFlowAPI/projects/` on the other server.
+3. Restart it, or run `/bfp reload`. The zip is unpacked by itself.
+
+The export contains what you saved last. Backups and history stay on your server.
+
+</details>
+
+## The editor
+
+<details>
+<summary><b>Build: models out of blocks</b></summary>
+
+A model is a tree of parts: blocks, groups, shapes, and other models of the same project. Build a wagon once, for example, and use
+it five times in a train.
+
+| Tool | Key | What it does |
+|---|---|---|
+| Move | `V` | Drag the colored arrows |
+| Snap | `N` | Put a corner exactly onto a corner of another part |
+| Rotate | `R` | Turn a part around its pivot |
+| Scale | `S` | Make it bigger or smaller, or stretch it up to a point of another part |
+| Pivot | `P` | Move the point a part turns around, like the hinge of a door |
+| Stack | `X` | Copy parts in a row, as a wall or as a cube |
+| Shape | `H` | Rings, circles and polygons with 3 to 32 corners |
+
+- **Fine steps:** hold `Shift`, `Ctrl` or both while dragging.
+- **Mirror** makes a copy on the other side, or mirrors the part itself.
+- **Every block** can glow in a color, have a fixed brightness and its own view range.
+- **The eye** in the list hides a part for you while you work. It is not saved.
+- Press a tool's key again to switch between its variants.
+
+</details>
+
+<details>
+<summary><b>Animate: make it move</b></summary>
+
+- **Keyframes** say where a part is, how it is turned, how big it is and whether it is visible at a certain time.
+- **Transitions** between them: even, slow start, slow end, both, a jump, or your own Bézier curve.
+- **Attached:** a part can let go of its group and be picked up again, like a crate a drone puts down.
+- **Roll like a wheel** calculates the turning of a wheel from the distance it drives.
+- **Loop range:** repeat only one section while you work on it.
+- **Second screen:** the timeline can open in its own browser tab. Both always show the same moment.
+
+20 ticks are one second. All length fields show both.
+
+</details>
+
+<details>
+<summary><b>Paths: drive along a track</b></summary>
+
+Draw a path on the ground or start with a line, a circle, an oval or a figure 8. Several parts can drive on the same path, one
+behind the other, like the wagons of a train.
+
+- Drag points and handles, click the line for a new point, double-click a point to make it a corner or smooth.
+- Parts can turn with the path, or keep their direction.
+- Let them start and brake gently, or set the speed along the track yourself.
+- On closed tracks you choose the number of rounds. There is no jump where the end meets the start.
+- If you change the track, the arrival time stays the same.
+
+</details>
+
+<details>
+<summary><b>Particles and sounds</b></summary>
+
+Add them at any time in the timeline. They can be attached to a part and then move with it, and they can repeat.
+
+**Test in Minecraft** plays one effect only for you, right where the animation plays it. It also tells you if you are too far away to
+notice it.
+
+The volume of a sound decides how far it is heard: 1 is 16 blocks, 2 is 32 blocks. Above 1 it does not get louder.
+
+</details>
+
+<details>
+<summary><b>Flow: let players do something</b></summary>
+
+A flow turns animations into something players can use, without any code. It has **steps** (what players see) and **arrows** (when it
+goes on, and what happens then).
+
+Example: a chest stands still → a player comes near, it wobbles → right click, it opens and gives a diamond → it closes again.
+
+**When it goes on:**
+
+| | |
+|---|---|
+| Clicks | right click, left click |
+| Place | a player comes near, nobody is near anymore, someone enters or leaves an area |
+| Player | holds an item (it can be taken away, like paying), sneaks, has a permission |
+| Time | the animation is over, some seconds have passed, time of day in the game |
+| Limits | at most X times per player, a chance in percent |
+| From outside | a block has redstone power, a signal from a command or another plugin |
+
+You can combine them with "all of these", "one of these" and "not".
+
+**What can happen:** give an item, message, text above the hotbar, title, sound, particles, experience, teleport, or a command. Commands run as the
+console, so putting them into flows needs its own permission.
+
+**For everyone or for each player:** either all players share it, or everyone has their own and sees only that.
+
+**Try it in Minecraft** runs the flow right away where your project stands. Rewards and commands really happen.
+
+</details>
+
+<details>
+<summary><b>Work together</b></summary>
+
+- Several players can edit the same project at the same time. Changes show up for everyone right away.
+- **Undo** only takes back your own changes. If someone else has changed the same thing since, it is left alone.
+- **Live in Minecraft** decides whose view the game shows. Anyone in the project can take over.
+- `/bf show <player>` lets somebody watch in Minecraft who is not editing.
+
+</details>
+
+<details>
+<summary><b>Backups and history</b></summary>
+
+Every time you save, BlockFlow makes a backup. The clock button at the top shows all of them, and you can go back to any. Going back
+is a normal change, so you can undo it too.
+
+- The last 30 backups are kept. Give one a name and it is never deleted by itself.
+- The history shows who changed what and when.
+- If everybody has left a project, it is saved by itself.
+- Deleted projects stay in `projects/.trash` for 30 days.
+
+All of these numbers can be changed.
+
+</details>
+
+<details>
+<summary><b>Keyboard shortcuts</b></summary>
+
+| Key | Action |
+|---|---|
+| `1` `2` `3` | Build, Animate, Flow |
+| `V` `N` `R` `S` `P` `X` `H` | Tools, see "Build" |
+| `L` | Arrows turn with the part: on or off |
+| `B` | Add a block |
+| `Ctrl+G` / `Ctrl+D` / `Del` | Group, duplicate, delete |
+| `F` | Move the camera to the selection |
+| `Ctrl+Z` / `Ctrl+Y` | Undo, redo |
+| `Ctrl+S` | Save |
+| `Space` | Play or pause |
+| `K` | Set a keyframe |
+| `Ctrl+C` / `Ctrl+V` | Copy keyframes, paste them at the current time |
+| `←` `→` | One tick back or forward, with `Shift` ten |
+| `Home` / `End` | Start or end of the animation |
+| `I` / `O` | Start or end of the loop range |
+
+**Mouse, 3D view:** left button turns, right or middle button moves sideways, wheel zooms.<br>
+**Mouse, timeline:** wheel scrolls, `Shift` + wheel goes left and right, `Ctrl` + wheel zooms.
+
+You can change all keys in the menu. They are saved for your Minecraft account.
+
+</details>
+
+## In Minecraft
+
+<details>
+<summary><b>The build tool</b></summary>
+
+`/bf tool` gives you a tool for building right at the model in the game. The project has to be open in your browser.
+
+**With the tool in your hand:**
+
+| Input | Action |
+|---|---|
+| Left click | Select a part, with sneaking add or remove one |
+| `F` | Next mode: Select, Move, Rotate, Scale, Stack |
+| Hold right click on an arrow | Drag it |
+| Right click on an arrow | One grid step, with sneaking one step back |
+| Sneak + mouse wheel | Grid size |
+| `Q` | Undo, with sneaking redo |
+
+**With a block in your hand:**
+
+| Input | Action |
+|---|---|
+| Right click on a part | Place the block there, with sneaking between the grid points |
+| Left click on a part | Remove the part |
+| `F` on a part | Take its block (Creative) |
+| `Q` with parts selected | Change them to this block |
+
+</details>
+
+<details>
+<summary><b>Place something in the world with /bfp</b></summary>
+
+This needs BlockFlowPlayer and a project with a flow.
+
+1. Go to the place and look where it should stand.
+2. Run `/bfp` and click **Place**, or type `/bfp place <project> <flow> [name]`.
+3. Move and turn it with the buttons in the chat (`/bfp edit <name>`).
+
+Placed flows are saved and come back after a restart. BlockFlow also remembers how often each player got a reward.
+With `/bfp trigger <name> <signal> [player]` you start something from the console or a command block.
+
+</details>
+
+<details>
+<summary><b>All commands</b></summary>
+
+**Editor** (`/bf` or `/blockflow`)
+
+| Command | What it does |
+|---|---|
+| `/bf edit [project]` | Open the editor in your browser |
+| `/bf new <project>` | Create a project |
+| `/bf origin` | Show the project where you stand |
+| `/bf show <player>` | Let a player watch the preview, again = stop |
+| `/bf save` | Save the project you are editing |
+| `/bf tool` | Get the build tool |
+| `/bf undo`, `/bf redo` | Undo or redo your last change |
+| `/bf close` | Close your project in the browser |
+| `/bf export <project>` | Zip a project for another server |
+| `/bf mcp` | Let an AI build in your projects |
+| `/bf logout` | Log out all your browsers |
+
+**Admins**
+
+| Command | What it does |
+|---|---|
+| `/bf setup` | Setup and overview |
+| `/bf reload [project]` | Read projects and settings again, restart the web server |
+| `/bf link <player> [project]` | Login link for another player |
+| `/bf logout <player>` | Log out another player |
+| `/bf agent stop <project>` | Unlock a project if an AI got stuck |
+
+**Player** (`/bfp` or `/blockflowplayer`)
+
+| Command | What it does |
+|---|---|
+| `/bfp` | What can be placed |
+| `/bfp place <project> <flow> [name]` | Place it |
+| `/bfp list` | Everything that is placed |
+| `/bfp edit <name>` | Move and turn it with buttons |
+| `/bfp move <name>` | Bring it to you |
+| `/bfp tp <name>` | Go to it |
+| `/bfp remove <name>` | Remove it for good |
+| `/bfp reset <name> [player]` | Start from the beginning, also forgets who got a reward |
+| `/bfp trigger <name> <signal> [player]` | Send a signal |
+| `/bfp reload [project]` | Read the files again, for example after copying a project |
+
+</details>
+
+## Server and safety
+
+<details>
+<summary><b>Permissions</b></summary>
+
+At first only operators may use these. Everybody can use what is placed in the world.
+
+| Permission | Allows |
+|---|---|
+| `blockflow.editor` | Edit projects. Includes creating and exporting (`.create`, `.export`) |
+| `blockflow.editor.delete` | Delete projects |
+| `blockflow.editor.settings` | Change all settings in the editor |
+| `blockflow.editor.mcp` | Let an AI build |
+| `blockflow.player` | Place, move and remove flows |
+| `blockflow.player.commands` | Put commands into flows. **They run as the console, so only give this to people you trust** |
+| `blockflow.admin` | Setup, reload, log out others, all settings |
+
+Be careful with `blockflow.editor.*`: it includes deleting and the settings.
+
+</details>
+
+<details>
+<summary><b>Who can get into the editor?</b></summary>
+
+- By default only the computer the server runs on.
+- Everybody needs a login link from the game. It works once and only for 5 minutes.
+- You have to be on the server while you edit. If you are kicked or lose the permission, the editor closes too.
+- If a login comes from another network than your game, you are asked in the chat first.
+- For other players, the editor encrypts the connection (https). The port has to be open, 443 by default.
+
+</details>
+
+<details>
+<summary><b>Settings</b></summary>
+
+All settings are explained in the editor under **Settings**, and in `plugins/BlockFlowAPI/config.yml`. After changing the file, run
+`/bf reload`. Some examples:
+
+| Setting | Default | Meaning |
+|---|---|---|
+| `limits.max-blocks` | 2000 | Most blocks per model |
+| `limits.max-length-ticks` | 72000 | Longest animation (one hour) |
+| `precompute.tolerance` | 1/32 block | How exact curves are |
+| `editor.keep-automatic-versions` | 30 | Backups per project |
+| `editor.operators-allowed` | true | Off: operators need the permissions too |
+| `web.host`, `web.port` | 127.0.0.1, 443 | Where the editor can be reached |
+
+</details>
+
+<details>
+<summary><b>Quality and network traffic</b></summary>
+
+Minecraft moves block displays smoothly by itself, but only in straight lines. BlockFlow uses that: a straight movement is sent once and
+not every tick, and curves are split into as few straight pieces as possible.
+
+Every animation has a quality: Low, Medium, Standard, High or Perfect. Higher means smoother curves and more traffic. The editor
+shows how much more or less an animation needs compared to Standard. Perfect sends an update every tick for everything that moves.
+
+Only players in range get anything.
+
+</details>
+
+<details>
+<summary><b>Let an AI build for you</b></summary>
+
+`/bf mcp` gives you a personal link. Add it to an AI app that supports MCP connectors, for example Claude, and tell it what to build.
+
+- Every new chat has to ask you in the game first. It has to ask again after 15 minutes without doing anything.
+- While the AI works on a project, it is locked for everyone else. Unsaved work is saved before.
+- The AI can neither delete projects nor change settings, and a backup is made before it saves.
+- The Claude app only connects to a public https address on port 443. AI programs on the same computer work without that.
+
+</details>
+
+<details>
+<summary><b>Good to know</b></summary>
+
+- You can walk through the models. Block displays have no collision. If you need it, put barriers there.
+- Clicks work on the shape of the model as it was built. The clickable area does not move with the animation.
+- Some blocks, such as chests, banners and heads, are colored boxes in the browser. In Minecraft they look normal.
+
+</details>
+
+## For developers
+
+<details>
+<summary><b>Add the API to your project</b></summary>
+
+Until there is a release, install the API into your local Maven repository. You need JDK 25 and Maven:
+
+```
+git clone https://github.com/Waifjyux/BlockFlow-API.git
+cd BlockFlow-API
+mvn install
+```
+
+Then add it to your `pom.xml`:
+
+```xml
+<dependency>
+    <groupId>de.waifjyux</groupId>
+    <artifactId>blockflow-api</artifactId>
+    <version>1.0-SNAPSHOT</version>
+    <scope>provided</scope>
+</dependency>
+```
+
+Keep the scope `provided`: the classes come from the BlockFlowAPI plugin on the server and must not be packed into
+your own jar. The jar you just built is only for compiling, it is not a plugin.
+
+Add BlockFlow to your `plugin.yml`:
+
+```yaml
+depend: [BlockFlowAPI]
+```
+
+</details>
+
+<details>
+<summary><b>Play an animation</b></summary>
+
+Once, with the default options. The blocks disappear at the end:
+
+```java
+BlockFlowProject project = BlockFlow.get().getProject("rune_portal");
+project.getAnimation("open").play(player.getLocation());
+```
+
+With options, and control while it runs:
+
+```java
+RunningAnimation portal = project.getAnimation("opened").play(location,
+        PlayOptions.builder()
+                .loop(true)
+                .speed(1.5)
+                .onlyVisibleTo(player)
+                .build());
+
+portal.pause();
+portal.resume();
+portal.setAnimationTick(40); // jump to tick 40
+portal.stop();
+```
+
+| Option | Default | Meaning |
+|---|---|---|
+| `loop` | false | Start over at the end |
+| `speed` | 1 | 2 = twice as fast |
+| `startAtTick` | 0 | Where it starts |
+| `rotateWithLocation` | true | The yaw of the location turns everything |
+| `quality` | from the file | Smoother curves or less traffic |
+| `onlyVisibleTo` | everyone | Only these players see it |
+
+`getProject` and `getAnimation` return `null` if there is nothing with that name. All methods may be called from any thread.
+
+</details>
+
+<details>
+<summary><b>Loading</b></summary>
+
+Projects load in the background. You do not have to wait: `play` starts as soon as the animation is ready.
+
+If you want to know when that is, or whether something went wrong:
+
+```java
+project.getAnimation("open").whenReady()
+        .thenAccept(animation -> animation.play(location))
+        .exceptionally(error -> {
+            getLogger().warning("Could not load: " + error.getMessage());
+            return null;
+        });
+```
+
+The callbacks run on the main thread. The project, model and animation objects stay the same after a reload, so you can keep them.
+
+</details>
+
+<details>
+<summary><b>Show a model without an animation</b></summary>
+
+```java
+ShownModel statue = project.getModel("main").show(location);
+statue.remove();
+```
+
+</details>
+
+<details>
+<summary><b>Stages: several animations in one place</b></summary>
+
+With `play` on an animation, the blocks disappear at the end. A `Stage` is a fixed place in the world that shows one animation
+after the other without a gap. At the end of an animation the blocks stay where they are.
+
+| Method | What it does |
+|---|---|
+| `play(animation[, options])` | Play it right away |
+| `playWhenFinished(animation, options)` | Play it when the current one is over |
+| `show(model)`, `hide()` | Show a standing model, show nothing |
+| `setGlideTicks(ticks)` | How long blocks take to move over if the next animation starts somewhere else |
+| `setClickable(true)` | Players can click it, see `StageClickEvent` |
+| `setVisibleTo(players)` | Only these players see it |
+| `remove()` | Remove it for good |
+
+Changes are applied in the next tick. A stage is not saved: create it again after a restart.
+
+</details>
+
+<details>
+<summary><b>Example: a loot crate</b></summary>
+
+This crate waits for a click, opens once and gives a diamond. It uses the example project `loot_crate` from `/bf setup`.
+Create it with `new LootCrate(plugin, location)`.
+
+```java
+public final class LootCrate implements Listener {
+
+    private static final PlayOptions LOOP = PlayOptions.builder().loop(true).build();
+
+    private final Stage stage;
+    private final Animation open;
+    private final Animation opened;
+    private boolean used;
+
+    public LootCrate(JavaPlugin plugin, Location location) {
+        BlockFlowProject project = BlockFlow.get().getProject("loot_crate");
+        open = project.getAnimation("open");
+        opened = project.getAnimation("opened");
+
+        stage = BlockFlow.get().createStage(location);
+        stage.setClickable(true);
+        stage.play(project.getAnimation("idle"), LOOP);
+
+        Bukkit.getPluginManager().registerEvents(this, plugin);
+    }
+
+    @EventHandler
+    public void onClick(StageClickEvent event) {
+        if (event.getStage() == stage && !used) {
+            used = true;
+            stage.play(open);
+            event.getPlayer().give(ItemStack.of(Material.DIAMOND));
+        }
+    }
+
+    @EventHandler
+    public void onFinished(StageFinishedEvent event) {
+        if (event.getStage() == stage && event.getAnimation() == open) {
+            stage.play(opened, LOOP);
+        }
+    }
+
+    public void remove() {
+        HandlerList.unregisterAll(this);
+        stage.remove();
+    }
+}
+```
+
+`used` makes sure that there is only one diamond, even if two players click in the same tick.
+
+</details>
+
+<details>
+<summary><b>Flows in code</b></summary>
+
+Flows made in the editor can be placed and controlled by your plugin too:
+
+```java
+PlacedFlow chest = project.getFlow("chest").place(location,
+        FlowOptions.builder()
+                .name("spawn_chest")   // remembers "at most X times per player" after a restart
+                .forEachPlayer(true)   // everyone has their own
+                .build());
+
+chest.sendSignal("open", player); // triggers arrows that wait for the signal "open"
+chest.reset(player);              // this player starts from the beginning
+chest.remove();
+```
+
+A flow placed by code is not saved: place it again after a restart, with the same name.
+
+</details>
+
+<details>
+<summary><b>Events</b></summary>
+
+| Event | When |
+|---|---|
+| `AnimationStartEvent` | An animation becomes visible. Can be cancelled |
+| `AnimationLoopEvent` | A looping animation starts over |
+| `AnimationEndEvent` | An animation has ended, `getReason()` says why |
+| `StageClickEvent` | A player clicked a stage |
+| `StageFinishedEvent` | An animation on a stage is over (not for looping ones) |
+| `FlowStateChangeEvent` | A placed flow went on to another step |
+| `ProjectUpdatedEvent` | A project was saved in the editor or reloaded |
+
+The animation events belong to `Animation.play`. Stages have their own.
+
+</details>
+
+## License
+
+The code in this repository is under the [MIT license](LICENSE).

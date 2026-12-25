@@ -22,8 +22,6 @@ This repository holds the API for developers.
 
 **Requirements:** Paper or Folia for Minecraft **1.21.5 to 26.4.1**, and the Java version your server needs anyway (21 or newer). Plain Spigot does not work.
 
-> **Older versions:** BlockFlow is made on 26.3. Every version from 1.21.5 on passes the same automatic tests, but below 26 small visual glitches are still possible, for example a block that is gone for a moment when an animation changes. If you see one, please open an issue with your version.
-
 ## Players can interact
 
 Clicks, distance, time and more decide what happens next, and you set it up without any code.

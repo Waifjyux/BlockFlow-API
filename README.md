@@ -148,7 +148,7 @@ Example: a chest stands still → a player comes near, it wobbles → right clic
 
 **When it goes on:**
 
-| | |
+| Trigger | What you can choose |
 |---|---|
 | Clicks | right click, left click |
 | Place | a player comes near, nobody is near anymore, someone enters or leaves an area |

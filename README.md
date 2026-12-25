@@ -422,7 +422,9 @@ Only players in range get anything.
 <details>
 <summary><b>Add the API to your project</b></summary>
 
-Install the API into your local Maven repository. You need JDK 25 and Maven:
+There are two ways to get it.
+
+**Build it yourself**, no account needed. You need JDK 25 and Maven:
 
 ```
 git clone --depth 1 --branch v0.1.0-beta https://github.com/Waifjyux/BlockFlow-API.git
@@ -430,7 +432,18 @@ cd BlockFlow-API
 mvn install
 ```
 
-Then add it to your `pom.xml`:
+**Or use the [package](https://github.com/Waifjyux/BlockFlow-API/packages).** GitHub asks for a login even for public packages: create a
+[classic token](https://github.com/settings/tokens) with `read:packages` and put it into your `~/.m2/settings.xml` as the server
+`github`. Never put it into your project. Then add the repository to your `pom.xml`:
+
+```xml
+<repository>
+    <id>github</id>
+    <url>https://maven.pkg.github.com/Waifjyux/BlockFlow-API</url>
+</repository>
+```
+
+For both, add the dependency to your `pom.xml`:
 
 ```xml
 <dependency>
@@ -442,7 +455,7 @@ Then add it to your `pom.xml`:
 ```
 
 Keep the scope `provided`: the classes come from the BlockFlowAPI plugin on the server and must not be packed into
-your own jar. The jar you just built is only for compiling, it is not a plugin.
+your own jar. This jar is only for compiling, it is not a plugin.
 
 Add BlockFlow to your `plugin.yml`:
 

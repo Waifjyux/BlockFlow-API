@@ -672,6 +672,11 @@ It helps the most if you attach your project:
 
 The zip holds only your models, animations and flows. Issues are public, so attach only what everyone may see.
 
+## AI
+
+BlockFlow is my own idea and design, tested in the game over many rounds. An AI assistant (Claude) wrote most of the code
+and helped with the example models and the texts. No image generator was used: the pictures show the real game and editor.
+
 ## Credits
 
 The world in some of the pictures is
@@ -684,5 +689,3 @@ The code in this repository is under the [MIT license](LICENSE).
 
 The plugins are free. Use them on any server, also on one that earns money. Please do not sell them and do not upload
 them anywhere else, link to this page instead. They come without any warranty.
-
-<sub>BlockFlow was made with the help of AI.</sub>

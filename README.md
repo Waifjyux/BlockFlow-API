@@ -9,7 +9,7 @@ Build and animate models made of block displays in your browser, and see every c
 BlockFlow shows its models with packets only: there are no real entities in your world, and nothing is left behind
 when an animation ends. Players need no mod and no resource pack.
 
-> **In development.** There is no release yet. Downloads will appear under
+> **Beta.** Download the plugins under
 > [Releases](https://github.com/Waifjyux/BlockFlow-API/releases).
 
 This repository holds the API for developers.
@@ -20,7 +20,9 @@ This repository holds the API for developers.
 | **BlockFlowEditor** | The editor in the browser, `/bf` | BlockFlowAPI |
 | **BlockFlowPlayer** | Places finished animations in the world without any code, `/bfp` | BlockFlowAPI |
 
-**Requirements:** Paper for Minecraft **26.3** (no other version) and Java **25**.
+**Requirements:** Paper or Folia for Minecraft **1.21.5 to 26.4.1**, and the Java version your server needs anyway (21 or newer). Plain Spigot does not work.
+
+> **Older versions:** BlockFlow is made on 26.3. Every version from 1.21.5 on passes the same automatic tests, but below 26 small visual glitches are still possible, for example a block that is gone for a moment when an animation changes. If you see one, please open an issue with your version.
 
 ## Players can interact
 
@@ -39,7 +41,8 @@ Click a point below to open it.
 <details>
 <summary><b>Install and set up</b></summary>
 
-1. Put the plugins into the `plugins` folder and start the server.
+1. Download the zip under [Releases](https://github.com/Waifjyux/BlockFlow-API/releases), put the plugins into the
+   `plugins` folder and start the server.
 2. Run `/bf setup` in the game. Every step explains itself, and you can keep the default if you are not sure.
 3. Run `/bf edit` and click the link to open the editor.
 
@@ -399,6 +402,8 @@ Only players in range get anything.
 `/bf mcp` gives you a personal link. Add it to an AI app that supports MCP connectors, for example Claude, and tell it what to build.
 
 - Every new chat has to ask you in the game first. It has to ask again after 15 minutes without doing anything.
+- It can build models, animations and flows, and tries every flow before it saves: too early, twice, walking away.
+- It may only put commands into a flow if you have `blockflow.player.commands`.
 - While the AI works on a project, it is locked for everyone else. Unsaved work is saved before.
 - The AI can neither delete projects nor change settings, and a backup is made before it saves.
 - The Claude app only connects to a public https address on port 443. AI programs on the same computer work without that.
@@ -419,10 +424,10 @@ Only players in range get anything.
 <details>
 <summary><b>Add the API to your project</b></summary>
 
-Until there is a release, install the API into your local Maven repository. You need JDK 25 and Maven:
+Install the API into your local Maven repository. You need JDK 25 and Maven:
 
 ```
-git clone https://github.com/Waifjyux/BlockFlow-API.git
+git clone --depth 1 --branch v0.1.0-beta https://github.com/Waifjyux/BlockFlow-API.git
 cd BlockFlow-API
 mvn install
 ```
@@ -433,7 +438,7 @@ Then add it to your `pom.xml`:
 <dependency>
     <groupId>de.waifjyux</groupId>
     <artifactId>blockflow-api</artifactId>
-    <version>1.0-SNAPSHOT</version>
+    <version>0.1.0-beta</version>
     <scope>provided</scope>
 </dependency>
 ```
@@ -504,7 +509,7 @@ project.getAnimation("open").whenReady()
         });
 ```
 
-The callbacks run on the main thread. The project, model and animation objects stay the same after a reload, so you can keep them.
+The callbacks run on the main thread (on Folia: the global one, see below). The project, model and animation objects stay the same after a reload, so you can keep them.
 
 </details>
 
@@ -543,6 +548,10 @@ Changes are applied in the next tick. A stage is not saved: create it again afte
 
 This crate waits for a click, opens once and gives a diamond. It uses the example project `loot_crate` from `/bf setup`.
 Create it with `new LootCrate(plugin, location)`.
+
+**On Folia**, events and callbacks of BlockFlow arrive on the global thread. All methods of BlockFlow can be called from any thread, but
+to change a player or a block, use its scheduler:
+`player.getScheduler().run(plugin, task -> player.give(item), null)`. This works on Paper too.
 
 ```java
 public final class LootCrate implements Listener {
@@ -631,12 +640,36 @@ The animation events belong to `Animation.play`. Stages have their own.
 
 </details>
 
+## Planned
+
+There are no dates yet, and details can change.
+
+- **A web hub for projects:** share your projects and get those of others, up and down directly from Minecraft.
+- **Flow connectors for other plugins:** your plugin adds its own conditions and actions to the flow editor. A quest
+  plugin could offer "quest is done" as a condition and "start quest" as an action.
+
+Do you miss something? [Tell us your idea](https://github.com/Waifjyux/BlockFlow-API/issues/new/choose).
+
+## Something does not work?
+
+[Open an issue](https://github.com/Waifjyux/BlockFlow-API/issues/new/choose), the form asks for everything that is needed.
+
+It helps the most if you attach your project:
+
+1. Save it in the editor and run `/bf export <project>`.
+2. Drag `plugins/BlockFlowAPI/export/<project>.zip` into the form.
+
+The zip holds only your models, animations and flows. Issues are public, so attach only what everyone may see.
+
 ## Credits
 
 The world in some of the pictures is
 [Old Rundown Train Service Station](https://www.planetminecraft.com/project/old-rundown-train-service-station-5612892/)
-from Planet Minecraft.
+from Planet Minecraft. The shader is [Complementary Reimagined](https://modrinth.com/shader/complementary-reimagined).
 
 ## License
 
 The code in this repository is under the [MIT license](LICENSE).
+
+The plugins are free. Use them on any server, also on one that earns money. Please do not sell them and do not upload
+them anywhere else, link to this page instead. They come without any warranty.

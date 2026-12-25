@@ -6,7 +6,7 @@
 
     <groupId>de.waifjyux</groupId>
     <artifactId>blockflow-api</artifactId>
-    <version>1.0-SNAPSHOT</version>
+    <version>0.1.0-beta</version>
     <name>BlockFlow API</name>
     <description>The interfaces other plugins compile against. The BlockFlowAPI plugin provides them on the server.</description>
     <url>https://github.com/Waifjyux/BlockFlow-API</url>
@@ -19,7 +19,7 @@
     </licenses>
 
     <properties>
-        <maven.compiler.release>25</maven.compiler.release>
+        <maven.compiler.release>21</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
 

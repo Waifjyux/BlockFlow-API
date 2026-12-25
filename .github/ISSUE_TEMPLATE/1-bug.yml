@@ -1,0 +1,89 @@
+name: Something does not work
+description: An error, or something looks or behaves wrong
+title: "[Bug] "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! The more of this you fill in, the faster it gets fixed. Everything you write and attach here is **public**.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens?
+      description: And what did you expect instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can I make it happen too?
+      description: Step by step, as exactly as you can.
+      placeholder: |
+        1. Open the project with /bf edit
+        2. Click on ...
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: project
+    attributes:
+      label: Your project (helps the most)
+      description: |
+        If it happens with one of your projects, please attach it:
+        1. Save the project in the editor.
+        2. Run `/bf export <project>` in Minecraft or in the console.
+        3. Drag the file `plugins/BlockFlowAPI/export/<project>.zip` into this box.
+
+        The zip only holds the models, animations and flows. No backups, no history, no settings, no logins.
+        Do not want to share it here? Then just write that, or attach a small test project that shows the same problem.
+      placeholder: Drag the zip in here
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where does it happen?
+      multiple: true
+      options:
+        - In the editor (browser)
+        - In Minecraft, what you see (blocks, movement, particles, sounds)
+        - In Minecraft, commands or the build tool
+        - Flows or /bfp
+        - Setup, login or HTTPS
+        - The AI link (/bf mcp)
+        - The API, in my own plugin
+        - I am not sure
+    validations:
+      required: true
+  - type: input
+    id: server
+    attributes:
+      label: Server version
+      description: Run `/version` and copy the line here.
+      placeholder: "This server is running Paper version 26.3-..."
+    validations:
+      required: true
+  - type: input
+    id: blockflow
+    attributes:
+      label: BlockFlow version
+      description: Run `/version BlockFlowAPI`, or look at the name of the file you downloaded.
+      placeholder: 0.1.0-beta
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Server log
+      description: |
+        Errors from the console or from `logs/latest.log`. Please remove IP addresses, login links and AI links first.
+      render: text
+  - type: textarea
+    id: pictures
+    attributes:
+      label: Pictures or a video
+      description: Drag them in here. If a movement looks wrong, a short video helps a lot.
+  - type: textarea
+    id: other
+    attributes:
+      label: Anything else?
+      description: For example your browser, other plugins, or shaders and mods in your game.

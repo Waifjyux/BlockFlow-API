@@ -1,0 +1,75 @@
+# Testing
+
+BlockFlow is a beta, and there will be bugs I have not found yet. This page shows what I test, how it went, and what I do **not** test. If you are
+looking for speed and memory, see [BENCHMARKS.md](BENCHMARKS.md).
+
+| | |
+|---|---|
+| Tests without a server | **269**, all passed |
+| Tests on real servers | **101 checks on each of 20 servers**, all passed |
+| Minecraft versions | **1.21.5 to 26.4.1** (13 versions) |
+| Server software | Paper (13 versions) and Folia (7 versions) |
+| Played by hand in the game | Paper 1.21.5, Folia 1.21.5, Paper 1.21.11, Folia 26.3 |
+
+State: December 25, 2026, version 0.1.0-beta. The number of tests without a server is from December 26 and already includes tests for the next version.
+
+## Tests without a server
+
+These run every time I build the plugins. If one fails, there is no build.
+
+| Part | Tests | What they check, for example |
+|---|---|---|
+| Core | 195 | Loading and saving files, movement, stages, flows, undo, login, https |
+| Placing flows and editor plugin | 14 | Saved places, setup pages |
+| Editor in the browser | 60 | The same movement as in the plugin, paths, shapes, tools |
+
+- Four more tests of the core are skipped in a normal build. They need the internet or extra files.
+- The core tests run twice, with the oldest and the newest version of the math library that supported servers bring along.
+  Older versions contain a bug that twisted blocks.
+- Some tests act like the player's game and move the blocks frame by frame. They fail if a block ends up too far from where it should be.
+
+## Tests on real servers
+
+A program starts a server and lets two simulated players join. They walk around, click things, pay, die and use the editor. Meanwhile the program
+checks what the server sends them about the blocks.
+
+| Server | Versions | Result |
+|---|---|---|
+| Paper | 1.21.5, 1.21.6, 1.21.7, 1.21.8, 1.21.9, 1.21.10, 1.21.11, 26.1.1, 26.1.2, 26.2, 26.3, 26.4, 26.4.1 | 101 of 101 on each |
+| Folia | 1.21.5, 1.21.6, 1.21.8, 1.21.11, 26.1.2, 26.2, 26.3 | 101 of 101 on each |
+
+The server logs had no errors either.
+
+To be exact: six of these servers failed in the first run, because I let too many run at once and my PC could not keep up. With fewer at a time, all of
+them passed.
+
+**What is checked:**
+
+| Area | Examples |
+|---|---|
+| Coming and going | Far away and back, the Nether and back, dying, leaving the server and joining again: everything is visible again, nothing is there twice, nothing is left behind |
+| Animations | They appear for everyone, move, play their sounds and particles, and disappear when they are stopped |
+| Switching animations | Every block of a model with 343 blocks is where it belongs, on a smooth connection and on one that stutters |
+| Flows | Clicks, paying, rewards, redstone, signals, teleporting, commands, an own flow for each player |
+| Editor | Login, changing blocks, undo, live preview, build tool, saving, export. Leaving the game closes the editor at once |
+| Reloading | `/bf reload` and `/bfp reload` while players are online |
+| Many blocks | 600 moving blocks with two players. The [benchmarks](BENCHMARKS.md) go up to 327,632 blocks and 200 players |
+| Packets | No update for a block that is already gone, no block added twice |
+
+## Played by hand
+
+A program cannot tell whether something looks smooth or sounds right, so I also play it myself: the example projects, flying far away and back, the
+Nether, the editor and 600 moving blocks.
+
+That was necessary. I found several glitches that no test had noticed, for example feathers of the angel that were turned the wrong way. I fixed them
+and added tests, so they do not come back unnoticed.
+
+## Not tested
+
+- **Many real players.** The benchmarks only use simulated ones, up to 200.
+- **Weeks of running** on a real server.
+- **Frames per second** in the game with many blocks. That depends on the PC of each player.
+- **Every version by hand.** Only the four servers named above.
+- **Spigot, Purpur** and others. Only Paper and Folia are supported.
+
+Found something? [Open an issue](https://github.com/Waifjyux/BlockFlow-API/issues/new/choose).

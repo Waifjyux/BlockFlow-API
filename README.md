@@ -32,6 +32,32 @@ Clicks, distance, time and more decide what happens next, and you set it up with
 
 ![A steam engine made of block displays](media/steam-engine.gif)
 
+## Performance
+
+How many animations can a server handle? I tested it on my PC, with up to 200 simulated players.
+
+A Minecraft server does its work in ticks, 20 per second. Each tick can take up to 50 milliseconds (ms). If it takes longer, the game lags.
+So what matters is how much of these 50 ms the animations use.
+
+| Test | Result | What that means |
+|---|---|---|
+| 100 animated loot crates at once (16,382 blocks) | **0.4 ms** more per tick | **Less than 1 %** of the time a tick has |
+| 12,000 blocks that all move at once | **0.9 ms** per tick | **About 2 %** |
+| 2,000 animated loot crates at once (327,632 blocks) | **8.8 ms** per tick | Less than a fifth. The server **still ran at 20 ticks per second** |
+| 20 projects loaded | **67 MB** of memory | Of that, 16 MB are the plugins themselves |
+| An angel of 385 blocks that floats calmly | **32 updates** per second for each player | Updating everything that moves in every tick would take **5,127** |
+| A drone of 103 blocks that flies loops | 1,522 updates per second for each player | Here every tick would take 2,848, so it only saves about half |
+
+The server only sends an update when a movement changes, and the player's game moves the blocks in between.
+
+The crates play their calm `idle` animation, with two players nearby. Wilder animations take more time: 50 drones need about three times as long as
+50 crates.
+
+My PC is fast (Intel Core i9-12900K), so expect higher numbers on a rented server. I did not compare BlockFlow with other plugins.
+
+- [All measurements](BENCHMARKS.md), and how I measured
+- [How BlockFlow is tested](TESTING.md), and what is not tested
+
 Click a point below to open it.
 
 ## Getting started
@@ -391,6 +417,8 @@ Every animation has a quality: Low, Medium, Standard, High or Perfect. Higher me
 shows how much more or less an animation needs compared to Standard. Perfect sends an update every tick for everything that moves.
 
 Only players in range get anything.
+
+How much each example needs in every quality is in the [benchmarks](BENCHMARKS.md#network-traffic-for-each-quality).
 
 </details>
 

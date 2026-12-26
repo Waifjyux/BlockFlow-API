@@ -228,13 +228,30 @@ The table shows KB per second for one player. In brackets are the updates per se
   tick, the 600 moving blocks would need about half, not a quarter.
 - Particles and sounds are not included. In the examples they add up to 4 KB per second.
 
+## Why the server does not hide more blocks
+
+The server could leave out blocks that a player cannot see, for example behind a wall or on the back of a model. That would help the frames per second.
+I decided against it, because it would be visible: **how it looks comes first, and a block is only skipped when nobody can notice.**
+
+| Idea | Why not |
+|---|---|
+| Leave out blocks that are completely covered by others | Safe, but mostly only 0 to 2.5 % of the blocks in the examples. Not worth it |
+| Hide the side of a model that faces away | The server learns about a turn or a step later than the game shows it, so blocks would pop up late. With shaders, the hidden blocks would also be missing in the shadow |
+| Hide whole models behind walls | They would appear too late when you walk around a corner. For single blocks, the server would also have to calculate too much |
+| Hide small blocks far away | Even at 64 blocks distance, only 0 to 5 % of the blocks are smaller than a pixel in 1080p, and less than 1 % in 4K |
+
+What BlockFlow does instead: it tells the game how big the blocks that stand still are. Then the game itself skips them when they are outside of the view,
+in the same frame and without waiting for the server. [Not looking at them](#not-looking-at-them) shows how much that helps.
+
+The price is that models behind a wall cost as many frames as models you can see.
+
 ## How it was measured
 
 | | |
 |---|---|
 | Processor | Intel Core i9-12900K (16 cores), 32 GB of memory, Windows 11 |
 | Server | Paper 26.3, Java 25, flat world without animals, no other plugins except one that starts the tests |
-| BlockFlow | 0.1.1-beta, which is not released yet. Limits, example projects, memory and traffic are from a build a few hours older, before blocks behind the player were skipped |
+| BlockFlow | 0.1.1-beta. Limits, example projects, memory and traffic are from a build a few hours older, before blocks behind the player were skipped |
 | Date | December 26, 2026 |
 
 - **Other servers:** both with Debian 13, Java 25 and Paper 26.3, and with the finished build of 0.1.1-beta. The server got 1.5 GB of memory on the

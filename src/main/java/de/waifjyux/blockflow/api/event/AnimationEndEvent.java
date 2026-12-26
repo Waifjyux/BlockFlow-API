@@ -34,7 +34,7 @@ public final class AnimationEndEvent extends AnimationEvent {
     public enum Reason {
         /** The animation ran to its end without looping. */
         FINISHED,
-        /** {@link RunningAnimation#stop()} was called. */
+        /** {@link RunningAnimation#stop()} was called, or its world was unloaded. */
         STOPPED,
         /** The animation was deleted from its project (reloaded or saved in the editor), or the whole project was removed. */
         PROJECT_RELOADED,

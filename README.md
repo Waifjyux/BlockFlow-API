@@ -455,7 +455,7 @@ There are two ways to get it.
 **Build it yourself**, no account needed. You need JDK 25 and Maven:
 
 ```
-git clone --depth 1 --branch v0.1.0-beta https://github.com/Waifjyux/BlockFlow-API.git
+git clone --depth 1 --branch v0.1.1-beta https://github.com/Waifjyux/BlockFlow-API.git
 cd BlockFlow-API
 mvn install
 ```
@@ -477,7 +477,7 @@ For both, add the dependency to your `pom.xml`:
 <dependency>
     <groupId>de.waifjyux</groupId>
     <artifactId>blockflow-api</artifactId>
-    <version>0.1.0-beta</version>
+    <version>0.1.1-beta</version>
     <scope>provided</scope>
 </dependency>
 ```

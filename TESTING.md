@@ -6,12 +6,12 @@ looking for speed and memory, see [BENCHMARKS.md](BENCHMARKS.md).
 | | |
 |---|---|
 | Tests without a server | **269**, all passed |
-| Tests on real servers | **101 checks on each of 20 servers**, all passed |
+| Tests on real servers | **112 checks on each of 13 Paper servers, 111 on each of 7 Folia servers**, all passed |
 | Minecraft versions | **1.21.5 to 26.4.1** (13 versions) |
 | Server software | Paper (13 versions) and Folia (7 versions) |
 | Played by hand in the game | Paper 1.21.5, Folia 1.21.5, Paper 1.21.11, Folia 26.3 |
 
-State: December 25, 2026, version 0.1.0-beta. The number of tests without a server is from December 26 and already includes tests for the next version.
+State: December 26, 2026, version 0.1.1-beta.
 
 ## Tests without a server
 
@@ -35,13 +35,15 @@ checks what the server sends them about the blocks.
 
 | Server | Versions | Result |
 |---|---|---|
-| Paper | 1.21.5, 1.21.6, 1.21.7, 1.21.8, 1.21.9, 1.21.10, 1.21.11, 26.1.1, 26.1.2, 26.2, 26.3, 26.4, 26.4.1 | 101 of 101 on each |
-| Folia | 1.21.5, 1.21.6, 1.21.8, 1.21.11, 26.1.2, 26.2, 26.3 | 101 of 101 on each |
+| Paper | 1.21.5, 1.21.6, 1.21.7, 1.21.8, 1.21.9, 1.21.10, 1.21.11, 26.1.1, 26.1.2, 26.2, 26.3, 26.4, 26.4.1 | 112 of 112 on each |
+| Folia | 1.21.5, 1.21.6, 1.21.8, 1.21.11, 26.1.2, 26.2, 26.3 | 111 of 111 on each |
 
 The server logs had no errors either.
 
-To be exact: six of these servers failed in the first run, because I let too many run at once and my PC could not keep up. With fewer at a time, all of
-them passed.
+To be exact: Paper 1.21.9, 1.21.10 and 26.1.1 failed 2 to 4 checks in the first run, with four servers at once on my PC. I repeated these three one at a
+time, and they passed. Most likely the PC could not keep up, but I did not prove it.
+
+On Folia, one check is left out because it is not possible there. I also ran six of the versions on two Linux servers, without errors.
 
 **What is checked:**
 

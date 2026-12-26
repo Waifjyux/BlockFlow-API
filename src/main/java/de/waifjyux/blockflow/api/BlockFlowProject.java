@@ -7,7 +7,7 @@ import java.util.Collection;
 import java.util.concurrent.CompletableFuture;
 
 /**
- * A project = a folder in {@code plugins/BlockFlowAPI/projects/} containing models, animations and flows.
+ * A project = a folder in {@code plugins/BlockFlow/projects/} containing models, animations and flows.
  */
 public interface BlockFlowProject {
 

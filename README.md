@@ -9,16 +9,19 @@ Build and animate models made of block displays in your browser, and see every c
 BlockFlow shows its models with packets only: there are no real entities in your world, and nothing is left behind
 when an animation ends. Players need no mod and no resource pack.
 
-> **Beta.** Download the plugins under
+> **Beta.** Download the plugin under
 > [Releases](https://github.com/Waifjyux/BlockFlow-API/releases).
 
 This repository holds the API for developers.
 
-| Plugin | For | Needs |
-|---|---|---|
-| **BlockFlowAPI** | Loads and plays animations. Other plugins use it in their code | – |
-| **BlockFlowEditor** | The editor in the browser, `/bf` | BlockFlowAPI |
-| **BlockFlowPlayer** | Places finished animations in the world without any code, `/bfp` | BlockFlowAPI |
+BlockFlow is one plugin with two modules. Both are on at first, and `/bf module` turns them on and off while the server runs:
+
+| Module | For |
+|---|---|
+| **Editor** | Building and animating in the browser, `/bf edit` |
+| **Player** | Placing finished animations in the world without any code, `/bfp` |
+
+Loading and playing animations, and the API for other plugins, always work.
 
 **Requirements:** Paper or Folia for Minecraft **1.21.5 to 26.4.1**, and the Java version your server needs anyway (21 or newer). Plain Spigot does not work.
 
@@ -44,7 +47,7 @@ So what matters is how much of these 50 ms the animations use.
 | 100 animated loot crates at once (16,382 blocks) | **0.4 ms** more per tick | **Less than 1 %** of the time a tick has |
 | 12,000 blocks that all move at once | **0.9 ms** per tick | **About 2 %** |
 | 2,000 animated loot crates at once (327,632 blocks) | **8.8 ms** per tick | Less than a fifth. The server **still ran at 20 ticks per second** |
-| 20 projects loaded | **67 MB** of memory | Of that, 16 MB are the plugins themselves |
+| 20 projects loaded | **67 MB** of memory | Of that, 16 MB are the plugin itself |
 | An angel of 385 blocks that floats calmly | **32 updates** per second for each player | Updating everything that moves in every tick would take **5,127** |
 | A drone of 103 blocks that flies loops | 1,522 updates per second for each player | Here every tick would take 2,848, so it only saves about half |
 
@@ -65,7 +68,7 @@ Click a point below to open it.
 <details>
 <summary><b>Install and set up</b></summary>
 
-1. Download the zip under [Releases](https://github.com/Waifjyux/BlockFlow-API/releases), put the plugins into the
+1. Download `BlockFlow-<version>.jar` under [Releases](https://github.com/Waifjyux/BlockFlow-API/releases), put it into the
    `plugins` folder and start the server.
 2. Run `/bf setup` in the game. Every step explains itself, and you can keep the default if you are not sure.
 3. Run `/bf edit` and click the link to open the editor.
@@ -74,6 +77,7 @@ The setup asks:
 
 | Step | What it is about |
 |---|---|
+| What do you need? | The editor, the player, or both |
 | Who can open the editor? | Only the computer the server runs on (default), or other players too |
 | Safe connection | Https: a free official certificate from Let's Encrypt, the plugin's own certificate (browsers warn once), or your own proxy |
 | Real block looks | Shows real Minecraft blocks in the editor. The server downloads them once from Mojang (about 30 MB), you accept the Minecraft EULA with it. Without them you see colored boxes |
@@ -81,6 +85,21 @@ The setup asks:
 | Who may do what? | All permissions at a glance |
 
 You can run `/bf setup` again at any time to change something.
+
+</details>
+
+<details>
+<summary><b>Update from 0.1</b></summary>
+
+Version 0.1 had three plugins, now there is only one, and its folder has a new name.
+
+1. Stop the server.
+2. Delete `BlockFlowAPI`, `BlockFlowEditor` and `BlockFlowPlayer` (the jar files) from the `plugins` folder.
+3. Rename the folder `plugins/BlockFlowAPI` to `plugins/BlockFlow`. Your projects, placed animations and settings are in there.
+4. Put the new `BlockFlow` jar into `plugins` and start the server.
+
+Did you start it before renaming? Stop it, delete the new folder `plugins/BlockFlow`, and go on with step 3.
+Your own plugin needs `depend: [BlockFlow]` instead of `BlockFlowAPI`.
 
 </details>
 
@@ -96,17 +115,17 @@ You can run `/bf setup` again at any time to change something.
 7. Press `Space` to play it, and save with `Ctrl+S`.
 
 While you are "Live in Minecraft", the game shows what you do in the editor. If you are the first one in a project, that is
-turned on by itself. `/bf origin` brings the model to where you stand.
+turned on by itself, and if you leave, the next one goes on. `/bf origin` brings the model to where you stand.
 
 </details>
 
 <details>
 <summary><b>Use your animations on another server</b></summary>
 
-The server you play on does not need the editor, only BlockFlowAPI (and BlockFlowPlayer if you use it).
+The server you play on does not need the editor. You can turn it off there with `/bf module editor off`.
 
-1. `/bf export <project>` packs the project into `plugins/BlockFlowAPI/export/<project>.zip`.
-2. Put the zip into `plugins/BlockFlowAPI/projects/` on the other server.
+1. `/bf export <project>` packs the project into `plugins/BlockFlow/export/<project>.zip`.
+2. Put the zip into `plugins/BlockFlow/projects/` on the other server.
 3. Restart it, or run `/bfp reload`. The zip is unpacked by itself.
 
 The export contains what you saved last. Backups and history stay on your server.
@@ -301,7 +320,7 @@ You can change all keys in the menu. They are saved for your Minecraft account.
 <details>
 <summary><b>Place something in the world with /bfp</b></summary>
 
-This needs BlockFlowPlayer and a project with a flow.
+This needs the player module and a project with a flow.
 
 1. Go to the place and look where it should stand.
 2. Run `/bfp` and click **Place**, or type `/bfp place <project> <flow> [name]`.
@@ -336,6 +355,7 @@ With `/bfp trigger <name> <signal> [player]` you start something from the consol
 | Command | What it does |
 |---|---|
 | `/bf setup` | Setup and overview |
+| `/bf module <editor\|player> <on\|off>` | Turn a module on or off. The editor stays on while somebody is working in it |
 | `/bf reload [project]` | Read projects and settings again, restart the web server |
 | `/bf link <player> [project]` | Login link for another player |
 | `/bf logout <player>` | Log out another player |
@@ -373,7 +393,7 @@ At first only operators may use these. Everybody can use what is placed in the w
 | `blockflow.editor.mcp` | Let an AI build |
 | `blockflow.player` | Place, move and remove flows |
 | `blockflow.player.commands` | Put commands into flows. **They run as the console, so only give this to people you trust** |
-| `blockflow.admin` | Setup, reload, log out others, all settings |
+| `blockflow.admin` | Setup, modules, reload, log out others, all settings |
 
 Be careful with `blockflow.editor.*`: it includes deleting and the settings.
 
@@ -393,11 +413,12 @@ Be careful with `blockflow.editor.*`: it includes deleting and the settings.
 <details>
 <summary><b>Settings</b></summary>
 
-All settings are explained in the editor under **Settings**, and in `plugins/BlockFlowAPI/config.yml`. After changing the file, run
+All settings are explained in the editor under **Settings**, and in `plugins/BlockFlow/config.yml`. After changing the file, run
 `/bf reload`. Some examples:
 
 | Setting | Default | Meaning |
 |---|---|---|
+| `modules.editor`, `modules.player` | true | Which modules are on |
 | `limits.max-blocks` | 2000 | Most blocks per model |
 | `limits.max-length-ticks` | 72000 | Longest animation (one hour) |
 | `precompute.tolerance` | 1/32 block | How exact curves are |
@@ -455,7 +476,7 @@ There are two ways to get it.
 **Build it yourself**, no account needed. You need JDK 25 and Maven:
 
 ```
-git clone --depth 1 --branch v0.1.1-beta https://github.com/Waifjyux/BlockFlow-API.git
+git clone --depth 1 --branch v0.2.0-beta https://github.com/Waifjyux/BlockFlow-API.git
 cd BlockFlow-API
 mvn install
 ```
@@ -477,18 +498,18 @@ For both, add the dependency to your `pom.xml`:
 <dependency>
     <groupId>de.waifjyux</groupId>
     <artifactId>blockflow-api</artifactId>
-    <version>0.1.1-beta</version>
+    <version>0.2.0-beta</version>
     <scope>provided</scope>
 </dependency>
 ```
 
-Keep the scope `provided`: the classes come from the BlockFlowAPI plugin on the server and must not be packed into
+Keep the scope `provided`: the classes come from the BlockFlow plugin on the server and must not be packed into
 your own jar. This jar is only for compiling, it is not a plugin.
 
 Add BlockFlow to your `plugin.yml`:
 
 ```yaml
-depend: [BlockFlowAPI]
+depend: [BlockFlow]
 ```
 
 </details>
@@ -696,7 +717,7 @@ Do you miss something? [Tell us your idea](https://github.com/Waifjyux/BlockFlow
 It helps the most if you attach your project:
 
 1. Save it in the editor and run `/bf export <project>`.
-2. Drag `plugins/BlockFlowAPI/export/<project>.zip` into the form.
+2. Drag `plugins/BlockFlow/export/<project>.zip` into the form.
 
 The zip holds only your models, animations and flows. Issues are public, so attach only what everyone may see.
 

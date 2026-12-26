@@ -40,7 +40,7 @@ public final class AnimationEndEvent extends AnimationEvent {
         PROJECT_RELOADED,
         /** The animation could not be loaded. */
         LOADING_FAILED,
-        /** The BlockFlowAPI plugin is being disabled. */
+        /** The BlockFlow plugin is being disabled. */
         PLUGIN_DISABLED
     }
 }

@@ -22,13 +22,13 @@ public interface BlockFlow {
     /**
      * Returns the BlockFlow API.
      *
-     * @throws IllegalStateException if the BlockFlowAPI plugin is not enabled
-     *                               (is {@code depend: [BlockFlowAPI]} missing in your plugin.yml?)
+     * @throws IllegalStateException if the BlockFlow plugin is not enabled
+     *                               (is {@code depend: [BlockFlow]} missing in your plugin.yml?)
      */
     static BlockFlow get() {
         BlockFlow blockFlow = Bukkit.getServicesManager().load(BlockFlow.class);
         if (blockFlow == null) {
-            throw new IllegalStateException("BlockFlowAPI is not enabled");
+            throw new IllegalStateException("BlockFlow is not enabled");
         }
         return blockFlow;
     }

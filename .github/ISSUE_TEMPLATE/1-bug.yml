@@ -33,7 +33,7 @@ body:
         If it happens with one of your projects, please attach it:
         1. Save the project in the editor.
         2. Run `/bf export <project>` in Minecraft or in the console.
-        3. Drag the file `plugins/BlockFlowAPI/export/<project>.zip` into this box.
+        3. Drag the file `plugins/BlockFlow/export/<project>.zip` into this box.
 
         The zip only holds the models, animations and flows. No backups, no history, no settings, no logins.
         Do not want to share it here? Then just write that, or attach a small test project that shows the same problem.
@@ -66,8 +66,8 @@ body:
     id: blockflow
     attributes:
       label: BlockFlow version
-      description: Run `/version BlockFlowAPI`, or look at the name of the file you downloaded.
-      placeholder: 0.1.1-beta
+      description: Run `/version BlockFlow`, or look at the name of the file you downloaded.
+      placeholder: 0.2.0-beta
     validations:
       required: true
   - type: textarea

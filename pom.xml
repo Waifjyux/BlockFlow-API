@@ -6,9 +6,9 @@
 
     <groupId>de.waifjyux</groupId>
     <artifactId>blockflow-api</artifactId>
-    <version>0.1.1-beta</version>
+    <version>0.2.0-beta</version>
     <name>BlockFlow API</name>
-    <description>The interfaces other plugins compile against. The BlockFlowAPI plugin provides them on the server.</description>
+    <description>The interfaces other plugins compile against. The BlockFlow plugin provides them on the server.</description>
     <url>https://github.com/Waifjyux/BlockFlow-API</url>
 
     <licenses>

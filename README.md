@@ -53,7 +53,7 @@ The server only sends an update when a movement changes, and the player's game m
 The crates play their calm `idle` animation, with two players nearby. Wilder animations take more time: 50 drones need about three times as long as
 50 crates.
 
-My PC is fast (Intel Core i9-12900K), so expect higher numbers on a rented server. I did not compare BlockFlow with other plugins.
+My PC is fast (Intel Core i9-12900K). On a small rented server with 2 cores, 100 crates take 2.5 ms more per tick instead of 0.4. I did not compare BlockFlow with other plugins.
 
 - [All measurements](BENCHMARKS.md), and how I measured
 - [How BlockFlow is tested](TESTING.md), and what is not tested

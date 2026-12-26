@@ -56,6 +56,12 @@ them passed.
 | Many blocks | 600 moving blocks with two players. The [benchmarks](BENCHMARKS.md) go up to 327,632 blocks and 200 players |
 | Packets | No update for a block that is already gone, no block added twice |
 
+## Tests in the real game
+
+Since 0.1.1-beta, the game does not draw blocks that stand still behind the player. For that, it has to know how big they are. If that were wrong,
+blocks would vanish at the edge of the screen. So a small mod in the real game compared the size with the real place of every block, in every frame,
+while the animations of the example projects played: without performance mods, with Sodium and with shaders. No block stuck out.
+
 ## Played by hand
 
 A program cannot tell whether something looks smooth or sounds right, so I also play it myself: the example projects, flying far away and back, the
@@ -68,7 +74,7 @@ and added tests, so they do not come back unnoticed.
 
 - **Many real players.** The benchmarks only use simulated ones, up to 200.
 - **Weeks of running** on a real server.
-- **Frames per second** in the game with many blocks. That depends on the PC of each player.
+- **Frames per second** on different PCs. I [measured them](BENCHMARKS.md#frames-per-second) on mine only.
 - **Every version by hand.** Only the four servers named above.
 - **Spigot, Purpur** and others. Only Paper and Folia are supported.
 

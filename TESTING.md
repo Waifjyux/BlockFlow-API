@@ -5,13 +5,13 @@ looking for speed and memory, see [BENCHMARKS.md](BENCHMARKS.md).
 
 | | |
 |---|---|
-| Tests without a server | **275**, all passed |
+| Tests without a server | **310**, all passed |
 | Tests on real servers | **164 checks on each of 13 Paper servers, 163 on each of 7 Folia servers**, all passed |
 | Minecraft versions | **1.21.5 to 26.4.1** (13 versions) |
 | Server software | Paper (13 versions) and Folia (7 versions) |
 | Played by hand in the game | Paper 26.3. Earlier versions also on Paper 1.21.5, Folia 1.21.5, Paper 1.21.11, Folia 26.3 |
 
-State: December 26, 2026, version 0.2.0-beta.
+State: December 27, 2026, version 0.2.1-beta.
 
 ## Tests without a server
 
@@ -19,9 +19,9 @@ These run every time I build the plugin. If one fails, there is no build.
 
 | Part | Tests | What they check, for example |
 |---|---|---|
-| Core | 197 | Loading and saving files, movement, stages, flows, undo, login, https |
-| Placing flows, setup and modules | 18 | Saved places, setup pages, turning modules on and off |
-| Editor in the browser | 60 | The same movement as in the plugin, paths, shapes, tools |
+| Core | 220 | Loading and saving files, damaged files, movement, stages, flows, undo, login, https |
+| Placing flows, setup and modules | 21 | Saved places, setup pages, turning modules on and off |
+| Editor in the browser | 69 | The same movement as in the plugin, paths, shapes, tools, a lost connection |
 
 - Four more tests of the core are skipped in a normal build. They need the internet or extra files.
 - The core tests run twice, with the oldest and the newest version of the math library that supported servers bring along.
@@ -40,7 +40,7 @@ checks what the server sends them about the blocks.
 
 The server logs had no errors either.
 
-On Folia, one check is left out because it is not possible there. I ran six of the versions of 0.1.1-beta on two Linux servers, too, without errors. 0.2.0-beta only ran on Windows so far.
+On Folia, one check is left out because it is not possible there. I ran six of the versions of 0.1.1-beta on two Linux servers, too, without errors. Newer versions only ran on Windows so far.
 
 **What is checked:**
 
@@ -56,6 +56,17 @@ On Folia, one check is left out because it is not possible there. I ran six of t
 | Reloading | `/bf reload` and `/bfp reload` while players are online |
 | Many blocks | 600 moving blocks with two players. The [benchmarks](BENCHMARKS.md) go up to 327,632 blocks and 200 players |
 | Packets | No update for a block that is already gone, no block added twice |
+
+## Breaking it on purpose
+
+| What happens | How it is tested | What has to come out |
+|---|---|---|
+| The server dies while it saves | A player saves a large project again and again, the server is killed in the middle of it and started again, three times on Paper 26.3 | No file is cut off, the project loads completely |
+| The server dies before somebody saved | The server is killed with a change that is not saved. After the start, a real browser opens the project | The editor offers a copy, at most about 30 seconds old, and brings the change back |
+| The disk is full | Writing a file fails halfway (simulated, not with a disk that is really full) | The old file is still there, nothing is left behind |
+| Files are damaged | 400 times in every build, one file of a project is cut off, filled with zeros or gets wrong content. Once 3,000 times | The problem is reported, nothing crashes |
+| Half a zip is uploaded | A zip is cut off at every possible place | The project that is already there is not touched |
+| The internet connection is gone | Simulated in the editor | The page says that the last change was not made and connects again |
 
 ## Tests in the real game
 
@@ -74,6 +85,7 @@ and added tests, so they do not come back unnoticed.
 ## Not tested
 
 - **Many real players.** The benchmarks only use simulated ones, up to 200.
+- **A real power cut** and a disk that is really full.
 - **Weeks of running** on a real server.
 - **Frames per second** on different PCs. I [measured them](BENCHMARKS.md#frames-per-second) on mine only.
 - **Every version by hand.** Only the four servers named above.

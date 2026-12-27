@@ -255,6 +255,7 @@ is a normal change, so you can undo it too.
 - The last 30 backups are kept. Give one a name and it is never deleted by itself.
 - The history shows who changed what and when.
 - If everybody has left a project, it is saved by itself.
+- If the server crashes before that, the editor offers a copy of your changes the next time you open the project. It is at most about 30 seconds old.
 - Deleted projects stay in `projects/.trash` for 30 days.
 
 All of these numbers can be changed.
@@ -320,13 +321,15 @@ You can change all keys in the menu. They are saved for your Minecraft account.
 <details>
 <summary><b>Place something in the world with /bfp</b></summary>
 
-This needs the player module and a project with a flow.
+This needs the player module and a project. You can place a flow, which reacts to players, but also a single model or animation.
 
 1. Go to the place and look where it should stand.
-2. Run `/bfp` and click **Place**, or type `/bfp place <project> <flow> [name]`.
+2. Run `/bfp`, click **Open** next to a project and then **Place**. Typing works too, for example `/bfp place <project> <flow> [name]`.
 3. Move and turn it with the buttons in the chat (`/bfp edit <name>`).
 
-Placed flows are saved and come back after a restart. BlockFlow also remembers how often each player got a reward.
+A placed animation plays over and over. With `/bfp edit <name>` you can also let it stand still at its start or end.
+
+Everything you place is saved and comes back after a restart. BlockFlow also remembers how often each player got a reward from a flow.
 With `/bfp trigger <name> <signal> [player]` you start something from the console or a command block.
 
 </details>
@@ -366,7 +369,10 @@ With `/bfp trigger <name> <signal> [player]` you start something from the consol
 | Command | What it does |
 |---|---|
 | `/bfp` | What can be placed |
-| `/bfp place <project> <flow> [name]` | Place it |
+| `/bfp project <project>` | Everything in a project that can be placed |
+| `/bfp place <project> <flow> [name]` | Place a flow |
+| `/bfp place <project> model <model> [name]` | Place a single model, it stands still |
+| `/bfp place <project> animation <animation> [name]` | Place a single animation, it plays over and over |
 | `/bfp list` | Everything that is placed |
 | `/bfp edit <name>` | Move and turn it with buttons |
 | `/bfp move <name>` | Bring it to you |
@@ -476,7 +482,7 @@ There are two ways to get it.
 **Build it yourself**, no account needed. You need JDK 25 and Maven:
 
 ```
-git clone --depth 1 --branch v0.2.0-beta https://github.com/Waifjyux/BlockFlow-API.git
+git clone --depth 1 --branch v0.2.1-beta https://github.com/Waifjyux/BlockFlow-API.git
 cd BlockFlow-API
 mvn install
 ```
@@ -498,7 +504,7 @@ For both, add the dependency to your `pom.xml`:
 <dependency>
     <groupId>de.waifjyux</groupId>
     <artifactId>blockflow-api</artifactId>
-    <version>0.2.0-beta</version>
+    <version>0.2.1-beta</version>
     <scope>provided</scope>
 </dependency>
 ```

@@ -4,6 +4,7 @@ import de.waifjyux.blockflow.api.PlacedFlow;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Event;
 import org.bukkit.event.HandlerList;
+import org.jetbrains.annotations.ApiStatus;
 import org.jspecify.annotations.Nullable;
 
 /** A placed flow went on to another state. Always fired on the main thread. */
@@ -16,6 +17,7 @@ public final class FlowStateChangeEvent extends Event {
     private final String to;
     private final @Nullable Player player;
 
+    @ApiStatus.Internal
     public FlowStateChangeEvent(PlacedFlow placedFlow, String from, String to, @Nullable Player player) {
         this.placedFlow = placedFlow;
         this.from = from;

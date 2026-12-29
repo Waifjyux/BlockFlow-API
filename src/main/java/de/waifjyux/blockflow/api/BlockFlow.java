@@ -2,6 +2,7 @@ package de.waifjyux.blockflow.api;
 
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
+import org.jetbrains.annotations.ApiStatus;
 import org.jspecify.annotations.Nullable;
 
 import java.util.Collection;
@@ -16,7 +17,12 @@ import java.util.concurrent.CompletableFuture;
  * }</pre>
  *
  * All methods of the API may be called from any thread.
+ * <p>
+ * Newer versions only add to this API, they do not remove or change anything: a plugin made for 1.0 works with every 1.x.
+ * To make that possible, only BlockFlow implements the interfaces and creates the events. Enums may get more values, so
+ * give a {@code switch} over them a {@code default}.
  */
+@ApiStatus.NonExtendable
 public interface BlockFlow {
 
     /**

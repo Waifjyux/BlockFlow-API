@@ -1,5 +1,6 @@
 package de.waifjyux.blockflow.api;
 
+import org.jetbrains.annotations.ApiStatus;
 import org.jspecify.annotations.Nullable;
 
 import java.nio.file.Path;
@@ -9,6 +10,7 @@ import java.util.concurrent.CompletableFuture;
 /**
  * A project = a folder in {@code plugins/BlockFlow/projects/} containing models, animations and flows.
  */
+@ApiStatus.NonExtendable
 public interface BlockFlowProject {
 
     /** Name of the project (= folder name). */

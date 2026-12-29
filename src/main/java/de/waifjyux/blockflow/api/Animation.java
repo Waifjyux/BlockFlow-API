@@ -1,6 +1,7 @@
 package de.waifjyux.blockflow.api;
 
 import org.bukkit.Location;
+import org.jetbrains.annotations.ApiStatus;
 import org.jspecify.annotations.Nullable;
 
 import java.util.concurrent.CompletableFuture;
@@ -16,6 +17,7 @@ import java.util.concurrent.CompletableFuture;
  * animation.whenReady().thenAccept(anim -> anim.play(location));
  * }</pre>
  */
+@ApiStatus.NonExtendable
 public interface Animation {
 
     /** Name of the animation (= file name without {@code .json}). */

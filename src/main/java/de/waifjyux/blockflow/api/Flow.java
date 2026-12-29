@@ -3,11 +3,13 @@ package de.waifjyux.blockflow.api;
 import org.bukkit.Location;
 
 import java.util.concurrent.CompletableFuture;
+import org.jetbrains.annotations.ApiStatus;
 
 /**
  * A flow: states that show an animation or a model, and arrows between them that say when it goes on ("a player comes
  * near", "right click") and what happens then ("give a diamond"). Made in the editor, no code needed.
  */
+@ApiStatus.NonExtendable
 public interface Flow {
 
     /** Name of the flow (= file name without {@code .json}). */

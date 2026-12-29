@@ -2,9 +2,11 @@ package de.waifjyux.blockflow.api;
 
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
+import org.jetbrains.annotations.ApiStatus;
 import org.jspecify.annotations.Nullable;
 
 /** A flow running at a place in the world. Changes are applied in the next tick. */
+@ApiStatus.NonExtendable
 public interface PlacedFlow {
 
     Flow getFlow();

@@ -67,7 +67,7 @@ body:
     attributes:
       label: BlockFlow version
       description: Run `/version BlockFlow`, or look at the name of the file you downloaded.
-      placeholder: 0.2.0-beta
+      placeholder: 0.2.2-beta
     validations:
       required: true
   - type: textarea

@@ -25,6 +25,13 @@ Loading and playing animations, and the API for other plugins, always work.
 
 **Requirements:** Paper or Folia for Minecraft **1.21.5 to 26.4.1**, and the Java version your server needs anyway (21 or newer). Plain Spigot does not work.
 
+## Explore the Hub
+
+**[blockflow-hub.com](https://blockflow-hub.com)** has ready-made models, animations, Build Scripts and fonts. Turn them around in 3D, play the
+animations and download them for free. In the editor, the tab **Hub** also shows them in your game and imports a copy, and **My uploads** publishes your own.
+
+[![The BlockFlow Hub](media/hub.png)](https://blockflow-hub.com)
+
 ## Players can interact
 
 Clicks, distance, time and more decide what happens next, and you set it up without any code.
@@ -60,6 +67,7 @@ My PC is fast (Intel Core i9-12900K). On a small rented server with 2 cores, 100
 
 - [All measurements](BENCHMARKS.md), and how I measured
 - [How BlockFlow is tested](TESTING.md), and what is not tested
+- [How to write Build Scripts](BUILD_SCRIPTS.md)
 
 Click a point below to open it.
 
@@ -289,6 +297,51 @@ You can change all keys in the menu. They are saved for your Minecraft account.
 
 </details>
 
+<details>
+<summary><b>Light and the main model</b></summary>
+
+**+ Light** adds an invisible light to your model. In Minecraft it really lights up the ground and the walls around it.
+Choose a strength from 1 to 15, animations can change it. Nothing is placed in the world.
+
+If a project has several models, click the star next to one of them. It opens first and is the picture on the project page.
+
+</details>
+
+<details>
+<summary><b>Build Scripts: fill in a form, get a finished build</b></summary>
+
+Open the tab **Scripts**, click on a script and fill in a few values, for example your server name. Choose the blocks and the animations, look at the preview and press **Build**.
+You get a normal project that you can change like any other. Connect its animations in a flow the way you like.
+
+With the examples in `/bf setup` you also get two signs, neon and frost. Every script with a text lets you choose the font, two are built in. You can write your own scripts in the editor, each one is a small JavaScript file:
+**[How to write Build Scripts](BUILD_SCRIPTS.md)**
+
+Scripts run sealed off in your browser, never on the server.
+
+</details>
+
+<details>
+<summary><b>Hub: share creations and get those of others</b></summary>
+
+The Hub is at [blockflow-hub.com](https://blockflow-hub.com) and in the editor under **Projects**, in two tabs:
+
+- **Hub** shows projects, Build Scripts and fonts of others. Look at them in 3D, see them in the game (only you see that), rate them, or take a copy with **Import copy**.
+- **My uploads** publishes what you saved, changes it or takes it back.
+
+On the website you can look at everything and download it, without an account. To use a download:
+
+- **Project (ZIP):** put it into `plugins/BlockFlow/projects/` and run `/bfp reload`. The ZIP is the original with all actions, so check its flows before you place them.
+- **Build Script or font (`.js`):** import the file in the tab **Scripts**.
+
+A project taken with **Import copy** comes without the actions in its flows (items, commands, teleports), so nothing runs that you did not add yourself.
+
+The plugin only contacts the Hub when somebody opens one of these tabs. What you publish, rate or report is sent with your Minecraft name and your UUID, and what you publish and rate is public.
+If the Hub cannot be reached, both tabs show "Hub unavailable" and everything else works as usual.
+
+Names are not checked, so a creation can carry the name of somebody else. The keys to change your uploads are in `plugins/BlockFlow/hub-keys`. Keep that folder private and make a copy of it.
+
+</details>
+
 ## In Minecraft
 
 <details>
@@ -398,10 +451,14 @@ At first only operators may use these. Everybody can use what is placed in the w
 | `blockflow.editor.settings` | Change all settings in the editor |
 | `blockflow.editor.mcp` | Let an AI build |
 | `blockflow.player` | Place, move and remove flows |
-| `blockflow.player.commands` | Put commands into flows. **They run as the console, so only give this to people you trust** |
-| `blockflow.admin` | Setup, modules, reload, log out others, all settings |
+| `blockflow.player.commands` | Put commands into flows and change when they run, also texts that run a command on a click, written books and command blocks. **Commands run as the console, so only give this to people you trust** |
+| `blockflow.admin` | Setup, modules, reload, log out others, all settings, change Build Scripts of others |
 
 Be careful with `blockflow.editor.*`: it includes deleting and the settings.
+
+Give `blockflow.editor` only to builders you trust. Following the camera lets them teleport within the project world and fly even in Survival. Flight stays enabled afterwards. Builders can also add items, XP and teleports to flows, including flows already in use.
+
+We recommend keeping the editor on a separate build server. Turn it off in your lobby with `/bf module editor off`. Before you copy an exported project to the lobby, check what each flow gives players and where it sends them.
 
 </details>
 
@@ -456,7 +513,7 @@ How much each example needs in every quality is in the [benchmarks](BENCHMARKS.m
 
 - Every new chat has to ask you in the game first. It has to ask again after 15 minutes without doing anything.
 - It can build models, animations and flows, and tries every flow before it saves: too early, twice, walking away.
-- It may only put commands into a flow if you have `blockflow.player.commands`.
+- It may only put commands into a flow, or change when they run, if you have `blockflow.player.commands`.
 - While the AI works on a project, it is locked for everyone else. Unsaved work is saved before.
 - The AI can neither delete projects nor change settings, and a backup is made before it saves.
 - The Claude app only connects to a public https address on port 443. AI programs on the same computer work without that.
@@ -482,7 +539,7 @@ There are two ways to get it.
 **Build it yourself**, no account needed. You need JDK 25 and Maven:
 
 ```
-git clone --depth 1 --branch v0.2.1-beta https://github.com/Waifjyux/BlockFlow-API.git
+git clone --depth 1 --branch v0.2.2-beta https://github.com/Waifjyux/BlockFlow-API.git
 cd BlockFlow-API
 mvn install
 ```
@@ -504,7 +561,7 @@ For both, add the dependency to your `pom.xml`:
 <dependency>
     <groupId>de.waifjyux</groupId>
     <artifactId>blockflow-api</artifactId>
-    <version>0.2.1-beta</version>
+    <version>0.2.2-beta</version>
     <scope>provided</scope>
 </dependency>
 ```
@@ -587,6 +644,16 @@ ShownModel statue = project.getModel("main").show(location);
 statue.remove();
 ```
 
+`show(location, players)` shows it only to these players.
+
+</details>
+
+<details>
+<summary><b>Who sees it</b></summary>
+
+`setVisibleTo(players)` and `setVisibleToEveryone()` work on running animations, shown models and stages, at any time.
+To start an animation for some players only, use `PlayOptions.builder().onlyVisibleTo(players)`.
+
 </details>
 
 <details>
@@ -603,6 +670,7 @@ after the other without a gap. At the end of an animation the blocks stay where 
 | `setGlideTicks(ticks)` | How long blocks take to move over if the next animation starts somewhere else |
 | `setClickable(true)` | Players can click it, see `StageClickEvent` |
 | `setVisibleTo(players)` | Only these players see it |
+| `moveTo(location)` | Put it somewhere else, what it shows goes on |
 | `remove()` | Remove it for good |
 
 Changes are applied in the next tick. A stage is not saved: create it again after a restart.
@@ -706,11 +774,19 @@ The animation events belong to `Animation.play`. Stages have their own.
 
 </details>
 
+<details>
+<summary><b>New versions</b></summary>
+
+From 1.0 on, new versions only add to the API. A plugin made for 1.0 runs with every 1.x without building it again.
+For this to work, please do not implement the interfaces or create the events yourself, and give a `switch` over one of
+the enums a `default`: they may get more values.
+
+</details>
+
 ## Planned
 
 There are no dates yet, and details can change.
 
-- **A web hub for projects:** share your projects and get those of others, up and down directly from Minecraft.
 - **Flow connectors for other plugins:** your plugin adds its own conditions and actions to the flow editor. A quest
   plugin could offer "quest is done" as a condition and "start quest" as an action.
 
@@ -740,7 +816,8 @@ from Planet Minecraft. The shader is [Complementary Reimagined](https://modrinth
 
 ## License
 
-The code in this repository is under the [MIT license](LICENSE).
+The code in this repository, the API, is under the [MIT license](LICENSE).
 
-The plugins are free. Use them on any server, also on one that earns money. Please do not sell them and do not upload
-them anywhere else, link to this page instead. They come without any warranty.
+The plugin itself (the jar under Releases) is not open source: all rights reserved. It is free. Use it on any server,
+also on one that earns money. Please do not sell it and do not upload it anywhere else, link to this page instead. It
+comes without any warranty.

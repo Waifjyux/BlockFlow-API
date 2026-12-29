@@ -15,26 +15,15 @@ import java.util.Locale;
 public enum AnimationQuality {
 
     /** Pieces may be off by up to 4× the standard (1/8 block by default). Least traffic. */
-    LOW(4),
+    LOW,
     /** Pieces may be off by up to 2× the standard (1/16 block by default). */
-    MEDIUM(2),
+    MEDIUM,
     /** The default: pieces are off by at most the configured tolerance (1/32 block by default). */
-    STANDARD(1),
+    STANDARD,
     /** Pieces may be off by at most half the standard (1/64 block by default). */
-    HIGH(0.5),
+    HIGH,
     /** An update every tick for everything that moves: as exact as the game can show it. Most traffic. */
-    PERFECT(0.5);
-
-    private final double toleranceFactor;
-
-    AnimationQuality(double toleranceFactor) {
-        this.toleranceFactor = toleranceFactor;
-    }
-
-    /** Factor on the configured tolerance (how far the smooth client movement may differ from the exact one). */
-    public double getToleranceFactor() {
-        return toleranceFactor;
-    }
+    PERFECT;
 
     /** Name as used in animation files and the editor, e.g. {@code "high"}. */
     public String getId() {

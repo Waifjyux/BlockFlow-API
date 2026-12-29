@@ -2,6 +2,7 @@ package de.waifjyux.blockflow.api.event;
 
 import de.waifjyux.blockflow.api.RunningAnimation;
 import org.bukkit.event.HandlerList;
+import org.jetbrains.annotations.ApiStatus;
 
 /**
  * An animation has ended. Its blocks are already removed at this point.
@@ -12,6 +13,7 @@ public final class AnimationEndEvent extends AnimationEvent {
 
     private final Reason reason;
 
+    @ApiStatus.Internal
     public AnimationEndEvent(RunningAnimation runningAnimation, Reason reason) {
         super(runningAnimation);
         this.reason = reason;

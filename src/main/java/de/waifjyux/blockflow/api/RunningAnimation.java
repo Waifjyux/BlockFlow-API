@@ -1,10 +1,15 @@
 package de.waifjyux.blockflow.api;
 
 import org.bukkit.Location;
+import org.bukkit.entity.Player;
+import org.jetbrains.annotations.ApiStatus;
+
+import java.util.Collection;
 
 /**
  * An animation that is currently playing. Returned by {@link Animation#play}.
  */
+@ApiStatus.NonExtendable
 public interface RunningAnimation {
 
     Animation getAnimation();
@@ -12,8 +17,16 @@ public interface RunningAnimation {
     /** The location the animation is played at. */
     Location getLocation();
 
-    /** The options the animation was started with. */
+    /** The options the animation was started with. Later changes are not in there. */
     PlayOptions getOptions();
+
+    /**
+     * Only these players see the animation from now on. They still see it after they leave and join again.
+     */
+    void setVisibleTo(Collection<? extends Player> players);
+
+    /** Everyone in range sees the animation from now on. */
+    void setVisibleToEveryone();
 
     /** Pauses the animation. The blocks stay where they are and remain visible. */
     void pause();

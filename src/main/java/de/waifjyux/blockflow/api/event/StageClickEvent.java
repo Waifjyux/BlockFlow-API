@@ -3,6 +3,7 @@ package de.waifjyux.blockflow.api.event;
 import de.waifjyux.blockflow.api.Stage;
 import org.bukkit.entity.Player;
 import org.bukkit.event.HandlerList;
+import org.jetbrains.annotations.ApiStatus;
 
 /**
  * A player clicked a {@link Stage} ({@link Stage#setClickable} must be on). Holding the right mouse button counts as
@@ -15,6 +16,7 @@ public final class StageClickEvent extends StageEvent {
     private final Player player;
     private final boolean leftClick;
 
+    @ApiStatus.Internal
     public StageClickEvent(Stage stage, Player player, boolean leftClick) {
         super(stage);
         this.player = player;

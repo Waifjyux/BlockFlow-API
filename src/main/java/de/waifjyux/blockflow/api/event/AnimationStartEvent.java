@@ -3,6 +3,7 @@ package de.waifjyux.blockflow.api.event;
 import de.waifjyux.blockflow.api.RunningAnimation;
 import org.bukkit.event.Cancellable;
 import org.bukkit.event.HandlerList;
+import org.jetbrains.annotations.ApiStatus;
 
 /**
  * An animation is starting. Only fired once the animation is loaded and actually becomes visible.
@@ -14,6 +15,7 @@ public final class AnimationStartEvent extends AnimationEvent implements Cancell
 
     private boolean cancelled;
 
+    @ApiStatus.Internal
     public AnimationStartEvent(RunningAnimation runningAnimation) {
         super(runningAnimation);
     }

@@ -3,6 +3,7 @@ package de.waifjyux.blockflow.api.event;
 import de.waifjyux.blockflow.api.BlockFlowProject;
 import org.bukkit.event.Event;
 import org.bukkit.event.HandlerList;
+import org.jetbrains.annotations.ApiStatus;
 
 /**
  * A project was reloaded or saved in the editor, and the new version is now in use. Running animations of the
@@ -18,6 +19,7 @@ public final class ProjectUpdatedEvent extends Event {
 
     private final BlockFlowProject project;
 
+    @ApiStatus.Internal
     public ProjectUpdatedEvent(BlockFlowProject project) {
         this.project = project;
     }

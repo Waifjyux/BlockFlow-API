@@ -2,6 +2,7 @@ package de.waifjyux.blockflow.api;
 
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
+import org.jetbrains.annotations.ApiStatus;
 import org.jspecify.annotations.Nullable;
 
 import java.util.Collection;
@@ -23,9 +24,16 @@ import java.util.Collection;
  * Changes are applied in the next tick. If an animation or model is still loading, the stage keeps showing what it
  * shows until it is ready.
  */
+@ApiStatus.NonExtendable
 public interface Stage {
 
     Location getLocation();
+
+    /**
+     * Puts the stage somewhere else, also into another world. What it shows goes on. The blocks jump there, they do not
+     * fly; the yaw of the location rotates everything.
+     */
+    void moveTo(Location location);
 
     /** Plays an animation once, right away. At the end the blocks stay in their last position. */
     void play(Animation animation);
